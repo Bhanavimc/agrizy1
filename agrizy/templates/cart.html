@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Cart - Agrizy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- Navbar -->
+    <div class="bg-green-600 text-white p-4 flex justify-between">
+        <h1 class="text-xl font-bold">🌿 Agrizy</h1>
+
+        <div class="space-x-4">
+            <a href="/consumer_dashboard">Shop</a>
+            <a href="/cart" class="underline">Cart 🛒</a>
+            <a href="/my_orders">Orders</a>
+            <a href="/logout" class="bg-red-500 px-3 py-1 rounded">Logout</a>
+        </div>
+    </div>
+
+    <div class="p-6 max-w-6xl mx-auto">
+
+        <h2 class="text-2xl font-bold mb-6">Your Cart 🛒</h2>
+
+        {% if items|length > 0 %}
+
+        {% set ns = namespace(grand_total=0) %}
+
+        <table class="w-full bg-white shadow-md rounded overflow-hidden">
+
+            <tr class="bg-green-600 text-white">
+                <th class="p-3">Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+
+            {% for i in items %}
+            {% set total = i[2] * i[4] %}
+            {% set ns.grand_total = ns.grand_total + total %}
+
+            <tr class="text-center border-b">
+
+                <td class="p-3">{{ i[1] }}</td>
+
+                <td>₹{{ i[2] }}</td>
+
+                <!-- Quantity -->
+                <td>
+                    <div class="flex justify-center items-center gap-2">
+                        <!--<a href="/decrease_qty/{{ i[0] }}" class="bg-gray-300 px-2 rounded">-</a>-->
+                        <span>{{ i[4] }}</span>
+                        <!--<a href="/increase_qty/{{ i[0] }}" class="bg-gray-300 px-2 rounded">+</a>-->
+                    </div>
+                </td>
+
+                <!-- Row Total -->
+                <td>₹{{ total }}</td>
+
+                <!-- Remove -->
+                <td>
+                    <a href="/remove_item/{{ i[0] }}" class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+                        Remove
+                    </a>
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        <!-- Total -->
+        <div class="mt-6 flex justify-between items-center bg-white p-4 rounded shadow">
+
+            <h3 class="text-xl font-bold">
+                Total: ₹{{ ns.grand_total }}
+            </h3>
+
+            <a href="/checkout" class="bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700">
+                Proceed to Buy 💳
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <div class="text-center mt-20">
+            <p class="text-gray-600 text-lg">Your cart is empty 😔</p>
+            <a href="/consumer_dashboard" class="mt-4 inline-block bg-green-600 text-white px-6 py-2 rounded">
+                Start Shopping
+            </a>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

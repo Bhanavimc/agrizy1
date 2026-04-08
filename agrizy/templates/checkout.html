@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Checkout - Agrizy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- 🌿 Navbar -->
+    <div
+        class="bg-gradient-to-r from-green-600 to-green-700 text-white shadow-lg p-4 flex justify-between items-center">
+
+        <h1 class="text-2xl font-bold">🌿 Agrizy</h1>
+
+        <div class="flex items-center gap-6">
+            <a href="/consumer_dashboard" class="hover:text-gray-200">Shop</a>
+            <a href="/cart" class="hover:text-gray-200">Cart 🛒</a>
+            <a href="/my_orders" class="hover:text-gray-200">Orders 📦</a>
+            <a href="/logout" class="bg-red-500 px-3 py-1 rounded-lg hover:bg-red-600">Logout</a>
+        </div>
+    </div>
+
+    <div class="p-6 max-w-6xl mx-auto">
+
+        <h2 class="text-3xl font-bold mb-6 text-green-700">Checkout 💳</h2>
+
+        <div class="grid md:grid-cols-2 gap-6">
+
+            <!-- 🛒 Cart Items -->
+            <div class="bg-white p-6 rounded shadow">
+
+                <h3 class="text-xl font-bold mb-4">Your Items</h3>
+
+                {% set ns = namespace(total=0) %}
+
+                {% for i in items %}
+                {% set row_total = i[3] * i[1] %}
+                {% set ns.total = ns.total + row_total %}
+
+                <div class="flex justify-between border-b py-2">
+                    <span>{{ i[2] }} (x{{ i[1] }})</span>
+                    <span>₹{{ row_total }}</span>
+                </div>
+
+                {% endfor %}
+
+                <h3 class="text-lg font-bold mt-4 text-green-700">
+                    Total: ₹{{ ns.total }}
+                </h3>
+
+            </div>
+
+            <!-- 💳 QR Payment -->
+            <div class="bg-white p-6 rounded shadow text-center">
+
+                <h3 class="text-xl font-bold mb-4">Scan & Pay</h3>
+
+                <img src="{{ url_for('static', filename='qrcodes/' + items[0][5]) }}"
+                    class="w-64 mx-auto mb-4 rounded shadow">
+
+                <p class="text-gray-600 mb-4">
+                    Pay using UPI / Scanner and click confirm
+                </p>
+
+                <form action="/confirm_payment" method="post">
+                    <button class="bg-green-600 text-white px-6 py-3 rounded hover:bg-green-700">
+                        I Have Paid ✅
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

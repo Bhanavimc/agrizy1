@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Agrizy - Smart Farming Marketplace</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-green-50">
+
+    <!-- 🔝 Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-green-600">🌿 Agrizy</h1>
+
+            <div class="space-x-6">
+                <a href="/" class="text-gray-700 hover:text-green-600">Home</a>
+                <a href="/about" class="text-gray-700 hover:text-green-600">About</a>
+                <a href="/contact" class="text-gray-700 hover:text-green-600">Contact</a>
+                <a href="/login" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🌾 Hero Section -->
+    <section class="h-screen flex items-center justify-center text-center text-white relative">
+
+        <!-- Background Image -->
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf" class="w-full h-full object-cover"
+                alt="farm">
+            <div class="absolute inset-0 bg-black opacity-50"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="relative z-10 px-4">
+            <h1 class="text-5xl font-bold mb-4">Connecting Farmers Directly to Buyers</h1>
+            <p class="text-lg mb-6">No middlemen. Better prices. Fresh products.</p>
+
+            <div class="space-x-4">
+                <a href="/register_farmer" class="bg-green-500 px-6 py-3 rounded-lg font-semibold hover:bg-green-600">
+                    I'm a Farmer
+                </a>
+                <a href="/register_consumer"
+                    class="bg-white text-green-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200">
+                    I'm a Consumer
+                </a>
+
+                <a href="/register_retailer"
+                    class="bg-white text-green-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200">
+                    I'm a Retailer
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- 🌟 Features -->
+    <section class="py-16 px-6">
+        <h2 class="text-3xl font-bold text-center text-green-700 mb-10">Why Agrizy?</h2>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                <h3 class="text-xl font-semibold mb-2">💰 Better Pricing</h3>
+                <p>No middlemen ensures farmers earn more profit.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                <h3 class="text-xl font-semibold mb-2">🚚 Direct Delivery</h3>
+                <p>Consumers get fresh farm products directly.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                <h3 class="text-xl font-semibold mb-2">📊 Smart Dashboard</h3>
+                <p>Farmers manage crops, sales, and payments easily.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 🧑‍🌾 Call to Action -->
+    <section class="bg-green-600 text-white text-center py-12">
+        <h2 class="text-3xl font-bold mb-4">Join Agrizy Today</h2>
+        <p class="mb-6">Empowering Farmers. Connecting Communities.</p>
+
+        <a href="/register_farmer" class="bg-white text-green-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200">
+            Get Started
+        </a>
+    </section>
+
+    <!-- 📞 Footer -->
+    <footer class="bg-gray-900 text-white text-center py-6">
+        <p>© 2026 Agrizy | Built with ❤️ for Farmers</p>
+    </footer>
+
+</body>
+
+</html>
